@@ -7,6 +7,7 @@ Ajax with best promise - Ajax with stream data
 [![downloads](https://img.shields.io/npm/dm/ajax-best-promise.svg)](https://npmjs.org/package/ajax-best-promise)
 [![build](https://github.com/codenautas/ajax-best-promise/actions/workflows/build-and-test.yml/badge.svg)](https://github.com/codenautas/ajax-best-promise/actions/workflows/build-and-test.yml)
 [![coverage](https://img.shields.io/coveralls/codenautas/ajax-best-promise/master.svg)](https://coveralls.io/r/codenautas/ajax-best-promise)
+[![sonar](https://sonarcloud.io/api/project_badges/measure?project=codenautas_ajax-best-promise&metric=alert_status)](https://sonarcloud.io/summary/overall?id=codenautas_ajax-best-promise)
 [![qa-control](https://github.com/codenautas/ajax-best-promise/actions/workflows/qa-control.yml/badge.svg)](https://github.com/codenautas/ajax-best-promise/actions/workflows/qa-control.yml)
 
 

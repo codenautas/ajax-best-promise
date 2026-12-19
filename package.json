@@ -28,15 +28,15 @@
   "devDependencies": {
     "body-parser": "^2.4.0",
     "expect.js": "^0.3.1",
-    "express-useragent": "^2.2.3",
+    "express-useragent": "^2.4.0",
     "mocha": "^12.0.3",
     "multiparty": "^4.3.1",
     "nyc": "^18.0.0",
     "pug": "^3.0.4",
-    "mini-tools": "^1.13.13",
-    "qa-control": "^0.14.1",
-    "require-bro": "^0.4.2",
-    "server4test": "^2.1.1"
+    "mini-tools": "^1.13.16",
+    "qa-control": "^1.0.1",
+    "require-bro": "^0.4.4",
+    "server4test": "^2.1.3"
   },
   "engines": {
     "node": ">= 16"
@@ -63,6 +63,7 @@
     "gha": "all",
     "silenced": [
       "first_lines_does_not_match_in_file_1"
-    ]
+    ],
+    "sonar": true
   }
 }
