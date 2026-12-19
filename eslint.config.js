@@ -1,8 +1,24 @@
 "use strict";
 
+const tseslint = require("typescript-eslint");
+const sonarjs = require("eslint-plugin-sonarjs");
+// eslint-plugin-unicorn is ESM only: require() returns the module namespace and the plugin is its default export
+const unicorn = require("eslint-plugin-unicorn").default;
+
 module.exports = [
     {
         ignores: ["dist/**", "coverage/**", "local-*/**"]
+    },
+    {
+        // SonarQube rules (the ones silenced in the code)
+        files: ["bin/**/*.js", "test/**/*.js"],
+        plugins: { sonarjs, unicorn, "@typescript-eslint": tseslint.plugin },
+        rules: {
+            "sonarjs/cognitive-complexity": 2,
+            "sonarjs/no-ignored-exceptions": 2,
+            "sonarjs/no-nested-functions": 2,
+            "unicorn/prefer-string-trim-start-end": 2
+        }
     },
     {
         languageOptions: {

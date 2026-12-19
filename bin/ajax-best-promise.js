@@ -45,21 +45,21 @@ AjaxBestPromise.createMethodFunction=function(method){
     return function(params){
         var registeredHeadersConsumer = false;
         var promiseForReturn = function(chunkConsumer, progressHooks){
-            return new Promise(function(resolve,reject){ /* eslint-disable-line max-statements */
+            return new Promise(function(resolve,reject){ /* eslint-disable-line max-statements, sonarjs/cognitive-complexity */
                 var ajax = newXMLHttpRequest_OrSomethingLikeThis();
                 var receivePart;
-                progressHooks.forEach(function(f){
+                progressHooks.forEach(function(f){ // eslint-disable-line sonarjs/no-nested-functions
                     ajax.upload.addEventListener('progress',f);
                 });
                 if(params.uploading){
                     ajax.upload.addEventListener('progress',params.uploading);
                 }
-                var headerFun = function(){
+                var headerFun = function(){ // eslint-disable-line sonarjs/no-nested-functions
                     if (ajax.readyState == 2 && registeredHeadersConsumer) { /* eslint-disable-line eqeqeq */
                         var headers = {}
                         ajax.getAllResponseHeaders().split(/\r?\n/).forEach(function(line){
                             var list = line.split(':');
-                            headers[list[0].toLowerCase()] = list.slice(1).join(':').trimLeft();
+                            headers[list[0].toLowerCase()] = list.slice(1).join(':').trimLeft(); // eslint-disable-line unicorn/prefer-string-trim-start-end -- ES5 compatible
                         })
                         registeredHeadersConsumer(headers);
                         registeredHeadersConsumer = false;
@@ -68,7 +68,7 @@ AjaxBestPromise.createMethodFunction=function(method){
                 if(chunkConsumer){
                     var initialPos=0;
                     var endPos=0;
-                    receivePart=function(isLastPart){
+                    receivePart=function(isLastPart){ // eslint-disable-line sonarjs/no-nested-functions
                         /* istanbul ignore else*/ // wired cases. I not know how to emulate that
                         try{
                             if(endPos<ajax.responseText.length){
@@ -86,7 +86,7 @@ AjaxBestPromise.createMethodFunction=function(method){
                     // if('multipart' in ajax){
                     //     ajax.multipart=true;
                     // }
-                    var proFun=function(){
+                    var proFun=function(){ // eslint-disable-line sonarjs/no-nested-functions
                         /* istanbul ignore next */
                         if(ajax.readyState != 2 && ajax.readyState != 3 && ajax.readyState != 4){ /* eslint-disable-line eqeqeq */
                             return;
@@ -103,14 +103,14 @@ AjaxBestPromise.createMethodFunction=function(method){
                         ajax.onprogress=proFun;
                     }
                 }else{
-                    receivePart=function(){};
+                    receivePart=function(){}; // eslint-disable-line sonarjs/no-nested-functions
                 }
-                var okFun=function(){
+                var okFun=function(){ // eslint-disable-line sonarjs/cognitive-complexity, sonarjs/no-nested-functions
                     if(ajax.status != 200){ /* eslint-disable-line eqeqeq */
-                        var error = Error(ajax.status+' '+ajax.responseText);
+                        var error = new Error(ajax.status+' '+ajax.responseText);
                         error.status = ajax.status;
-                        var matches = ajax.responseText.match(/^[0-9]*\s*ERROR\s?([^\n:]+):/i);
-                        if(matches && matches[1]){
+                        var matches = ajax.responseText.match(/^\d*\s*ERROR\s?([^\n:]+):/i);
+                        if(matches && matches[1]){ // eslint-disable-line @typescript-eslint/prefer-optional-chain -- ES5 compatible
                             error.code = matches[1];
                         }
                         var extraLines=ajax.responseText.split(/\r?\n/);
@@ -125,7 +125,7 @@ AjaxBestPromise.createMethodFunction=function(method){
                                     var jsonValue=matchesAttr[2];
                                     var value=jsonValue==="undefined"?undefined:JSON.parse(jsonValue);
                                     error[matchesAttr[1]]=value;
-                                }catch(errJson){
+                                }catch(errJson){ // eslint-disable-line sonarjs/no-ignored-exceptions -- if it is not JSON the text is kept as it is
                                     error[matchesAttr[1]]=matchesAttr[2]+'';
                                 }
                             }
@@ -136,7 +136,7 @@ AjaxBestPromise.createMethodFunction=function(method){
                         resolve(ajax.responseText);
                     }
                 };
-                var errFun=function(err){
+                var errFun=function(err){ // eslint-disable-line sonarjs/no-nested-functions
                     /* global ProgressEvent */
                     if(err instanceof Error){
                         reject(err);
@@ -158,17 +158,17 @@ AjaxBestPromise.createMethodFunction=function(method){
                     ajax.onerror=errFun;
                     ajax.onreadystatechange=headerFun
                 }else{
-                    ajax.onreadystatechange=function(e){
+                    ajax.onreadystatechange=function(){ // eslint-disable-line sonarjs/no-nested-functions
                         headerFun();
                         if(ajax.readyState == 4){ /* eslint-disable-line eqeqeq */
-                            return okFun(e);
+                            return okFun();
                         }
                     };
                 }
                 var paqueteAEnviar;
                 if(params.multipart){
                     paqueteAEnviar=new FormData();
-                    Object.keys(params.data).forEach(function(key){
+                    Object.keys(params.data).forEach(function(key){ // eslint-disable-line sonarjs/no-nested-functions
                         var data=params.data[key];
                         if(data && typeof data === 'object' && data.length){
                             Array.prototype.forEach.call(data,function(file){
@@ -179,7 +179,7 @@ AjaxBestPromise.createMethodFunction=function(method){
                         }
                     });
                 }else{
-                    paqueteAEnviar=Object.keys(params.data || {}).map(function(key){
+                    paqueteAEnviar=Object.keys(params.data || {}).map(function(key){ // eslint-disable-line sonarjs/no-nested-functions
                         return key+'='+encodeURIComponent(params.data[key]);
                     }).join('&');
                 }
