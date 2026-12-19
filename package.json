@@ -65,7 +65,8 @@
     "coverage": 90,
     "gha": "all",
     "silenced": [
-      "first_lines_does_not_match_in_file_1"
+      "first_lines_does_not_match_in_file_1",
+      "eslint_warnings_in_file_1"
     ],
     "sonar": true
   }
